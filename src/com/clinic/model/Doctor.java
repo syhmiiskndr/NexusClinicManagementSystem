@@ -1,4 +1,3 @@
-// Enhanced Doctor class
 package com.clinic.model;
 
 public class Doctor {

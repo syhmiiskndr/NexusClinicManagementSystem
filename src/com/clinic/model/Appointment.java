@@ -1,4 +1,3 @@
-// Enhanced Appointment class
 package com.clinic.model;
 
 import java.sql.Timestamp;

@@ -1,4 +1,3 @@
-// Enhanced AppointmentDAO
 package com.clinic.dao;
 
 import java.sql.*;

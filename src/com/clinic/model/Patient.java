@@ -1,4 +1,3 @@
-// Enhanced Patient class with new fields
 package com.clinic.model;
 
 import java.sql.Date;

@@ -1,4 +1,3 @@
-// Enhanced PatientDAO
 package com.clinic.dao;
 
 import java.sql.*;
