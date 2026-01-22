@@ -29,7 +29,7 @@ public class PaymentDesign extends JDialog {
         patientDAO = new PatientDAO();
         doctorDAO = new DoctorDAO();
         
-        setSize(900, 700);
+        setSize(900, 900);
         setLocationRelativeTo(parent);
         setLayout(new BorderLayout());
         

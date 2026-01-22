@@ -19,7 +19,7 @@ public class PatientDesign extends JDialog {
         this.patient = patient;
         this.patientDAO = new PatientDAO();
         
-        setSize(700, 750);
+        setSize(800, 650);
         setLocationRelativeTo(parent);
         setLayout(new BorderLayout());
         

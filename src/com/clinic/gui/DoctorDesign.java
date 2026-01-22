@@ -17,7 +17,7 @@ public class DoctorDesign extends JDialog {
         this.doctor = doctor;
         this.doctorDAO = new DoctorDAO();
         
-        setSize(700, 600);
+        setSize(750, 600);
         setLocationRelativeTo(parent);
         setLayout(new BorderLayout());
         
@@ -26,7 +26,7 @@ public class DoctorDesign extends JDialog {
         mainPanel.setBackground(Color.WHITE);
         
         JLabel headerLabel = new JLabel(doctor == null ? "👨‍⚕️ New Doctor Registration" : "✏️ Edit Doctor Information");
-        headerLabel.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 22));
         headerLabel.setForeground(new Color(31, 41, 55));
         mainPanel.add(headerLabel, BorderLayout.NORTH);
         
@@ -162,7 +162,7 @@ public class DoctorDesign extends JDialog {
     
     private JButton createStyledButton(String text, Color color) {
         JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        button.setFont(new Font("Segoe UI Emoji", Font.BOLD, 13));
         button.setForeground(Color.WHITE);
         button.setBackground(color);
         button.setFocusPainted(false);
