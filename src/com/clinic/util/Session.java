@@ -1,4 +1,3 @@
-// Session.java
 package com.clinic.util;
 
 import com.clinic.model.User;
