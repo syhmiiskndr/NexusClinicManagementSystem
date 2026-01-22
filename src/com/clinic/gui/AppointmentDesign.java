@@ -1,4 +1,3 @@
-// ModernAppointmentDialog.java
 package com.clinic.gui;
 
 import javax.swing.*;
@@ -13,7 +12,7 @@ import com.clinic.util.Session;
 import java.util.Calendar;
 import java.util.Properties;
 
-public class ModernAppointmentDialog extends JDialog {
+public class AppointmentDesign extends JDialog {
     private JComboBox<Patient> patientCombo;
     private JComboBox<Doctor> doctorCombo;
     private JTextField dateField, timeField;
@@ -24,7 +23,7 @@ public class ModernAppointmentDialog extends JDialog {
     private PatientDAO patientDAO;
     private DoctorDAO doctorDAO;
     
-    public ModernAppointmentDialog(Frame parent, Appointment appointment) {
+    public AppointmentDesign(Frame parent, Appointment appointment) {
         super(parent, appointment == null ? "New Appointment" : "Edit Appointment", true);
         this.appointment = appointment;
         this.appointmentDAO = new AppointmentDAO();

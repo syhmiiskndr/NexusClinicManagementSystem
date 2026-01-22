@@ -5,14 +5,14 @@ import java.awt.*;
 import com.clinic.model.Doctor;
 import com.clinic.dao.DoctorDAO;
 
-public class ModernDoctorDialog extends JDialog {
+public class DoctorDesign extends JDialog {
     private JTextField nameField, phoneField, emailField, licenseField, qualificationField, experienceField, feeField;
     private JComboBox<String> specializationCombo;
     private JCheckBox activeCheck;
     private Doctor doctor;
     private DoctorDAO doctorDAO;
     
-    public ModernDoctorDialog(Frame parent, Doctor doctor) {
+    public DoctorDesign(Frame parent, Doctor doctor) {
         super(parent, doctor == null ? "Add New Doctor" : "Edit Doctor", true);
         this.doctor = doctor;
         this.doctorDAO = new DoctorDAO();

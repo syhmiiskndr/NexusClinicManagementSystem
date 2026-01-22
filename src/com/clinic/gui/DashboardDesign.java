@@ -9,7 +9,7 @@ import com.clinic.model.*;
 import com.clinic.dao.*;
 import com.clinic.util.Session;
 
-public class ModernDashboard extends JFrame {
+public class DashboardDesign extends JFrame {
     private JPanel contentPanel;
     private PatientDAO patientDAO;
     private DoctorDAO doctorDAO;
@@ -18,7 +18,7 @@ public class ModernDashboard extends JFrame {
     private Color primaryColor = new Color(99, 102, 241);
     private Color backgroundColor = new Color(249, 250, 251);
     
-    public ModernDashboard() {
+    public DashboardDesign() {
         patientDAO = new PatientDAO();
         doctorDAO = new DoctorDAO();
         appointmentDAO = new AppointmentDAO();
@@ -363,7 +363,7 @@ public class ModernDashboard extends JFrame {
             loadPatientData(model);
             
             addBtn.addActionListener(e -> {
-                new ModernPatientDialog(this, null);
+                new PatientDesign(this, null);
                 loadPatientData(model);
             });
             refreshBtn.addActionListener(e -> loadPatientData(model));
@@ -375,7 +375,7 @@ public class ModernDashboard extends JFrame {
             loadDoctorData(model);
             
             addBtn.addActionListener(e -> {
-                new ModernDoctorDialog(this, null);
+                new DoctorDesign(this, null);
                 loadDoctorData(model);
             });
             refreshBtn.addActionListener(e -> loadDoctorData(model));
@@ -387,7 +387,7 @@ public class ModernDashboard extends JFrame {
             loadAppointmentData(model);
             
             addBtn.addActionListener(e -> {
-                new ModernAppointmentDialog(this, null);
+                new AppointmentDesign(this, null);
                 loadAppointmentData(model);
             });
             refreshBtn.addActionListener(e -> loadAppointmentData(model));
@@ -399,7 +399,7 @@ public class ModernDashboard extends JFrame {
             loadPaymentData(model);
             
             addBtn.addActionListener(e -> {
-                new ModernPaymentDialog(this);
+                new PaymentDesign(this);
                 loadPaymentData(model);
             });
             refreshBtn.addActionListener(e -> loadPaymentData(model));
@@ -525,7 +525,7 @@ public class ModernDashboard extends JFrame {
         if (choice == JOptionPane.YES_OPTION) {
             Session.logout();
             dispose();
-            new ModernLoginFrame();
+            new LoginPageDesign();
         }
     }
 }

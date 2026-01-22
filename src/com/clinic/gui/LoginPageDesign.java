@@ -8,14 +8,14 @@ import com.clinic.dao.UserDAO;
 import com.clinic.model.User;
 import com.clinic.util.Session;
 
-public class ModernLoginFrame extends JFrame {
+public class LoginPageDesign extends JFrame {
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton loginButton;
     private JLabel statusLabel;
     private UserDAO userDAO;
     
-    public ModernLoginFrame() {
+    public LoginPageDesign() {
         userDAO = new UserDAO();
         initComponents();
     }
@@ -292,7 +292,7 @@ public class ModernLoginFrame extends JFrame {
                         
                         Timer timer = new Timer(1000, e -> {
                             dispose();
-                            new ModernDashboard();
+                            new DashboardDesign();
                         });
                         timer.setRepeats(false);
                         timer.start();
@@ -321,6 +321,6 @@ public class ModernLoginFrame extends JFrame {
             e.printStackTrace();
         }
         
-        SwingUtilities.invokeLater(() -> new ModernLoginFrame());
+        SwingUtilities.invokeLater(() -> new LoginPageDesign());
     }
 }

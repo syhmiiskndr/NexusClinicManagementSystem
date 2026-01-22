@@ -9,7 +9,7 @@ import com.clinic.model.*;
 import com.clinic.dao.*;
 import com.clinic.util.Session;
 
-public class ModernPaymentDialog extends JDialog {
+public class PaymentDesign extends JDialog {
     private JComboBox<Appointment> appointmentCombo;
     private JTextField amountField, pointsField, discountField, finalAmountField, transactionField;
     private JComboBox<String> methodCombo, statusCombo;
@@ -22,7 +22,7 @@ public class ModernPaymentDialog extends JDialog {
     private Patient selectedPatient;
     private Doctor selectedDoctor;
     
-    public ModernPaymentDialog(Frame parent) {
+    public PaymentDesign(Frame parent) {
         super(parent, "💳 Process Payment", true);
         paymentDAO = new PaymentDAO();
         appointmentDAO = new AppointmentDAO();

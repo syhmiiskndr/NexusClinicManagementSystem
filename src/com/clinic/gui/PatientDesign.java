@@ -6,7 +6,7 @@ import com.clinic.model.Patient;
 import com.clinic.dao.PatientDAO;
 import com.clinic.util.Session;
 
-public class ModernPatientDialog extends JDialog {
+public class PatientDesign extends JDialog {
     private JTextField nameField, icField, phoneField, emailField, addressField, dobField;
     private JComboBox<String> genderCombo, bloodTypeCombo;
     private JTextArea allergiesArea;
@@ -14,7 +14,7 @@ public class ModernPatientDialog extends JDialog {
     private Patient patient;
     private PatientDAO patientDAO;
     
-    public ModernPatientDialog(Frame parent, Patient patient) {
+    public PatientDesign(Frame parent, Patient patient) {
         super(parent, patient == null ? "Add New Patient" : "Edit Patient", true);
         this.patient = patient;
         this.patientDAO = new PatientDAO();
