@@ -42,7 +42,7 @@ public class ModernPaymentDialog extends JDialog {
         headerPanel.setBackground(new Color(249, 250, 251));
         
         JLabel headerLabel = new JLabel("💳 Process New Payment");
-        headerLabel.setFont(new Font("Segoe UI", Font.BOLD, 26));
+        headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 26));
         headerLabel.setForeground(new Color(31, 41, 55));
         headerPanel.add(headerLabel, BorderLayout.WEST);
         
@@ -93,7 +93,7 @@ public class ModernPaymentDialog extends JDialog {
         JLabel titleLabel = new JLabel("Payment Information");
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
         titleLabel.setForeground(new Color(31, 41, 55));
-        titleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(titleLabel);
         panel.add(Box.createRigidArea(new Dimension(0, 20)));
         
@@ -339,7 +339,7 @@ public class ModernPaymentDialog extends JDialog {
     
     private JButton createStyledButton(String text, Color color) {
         JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        button.setFont(new Font("Segoe UI Emoji", Font.BOLD, 14));
         button.setForeground(Color.WHITE);
         button.setBackground(color);
         button.setFocusPainted(false);

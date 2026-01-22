@@ -342,9 +342,11 @@ public class ModernDashboard extends JFrame {
         buttonPanel.setBackground(backgroundColor);
         
         JButton addBtn = createModernButton("+ Add " + capitalize(type), primaryColor);
+        JButton editBtn = createModernButton("+ Edit " + capitalize(type), primaryColor);
         JButton refreshBtn = createModernButton("🔄 Refresh", new Color(107, 114, 128));
         
         buttonPanel.add(addBtn);
+        buttonPanel.add(editBtn); // add edit function
         buttonPanel.add(refreshBtn);
         
         headerPanel.add(titleLabel, BorderLayout.WEST);
