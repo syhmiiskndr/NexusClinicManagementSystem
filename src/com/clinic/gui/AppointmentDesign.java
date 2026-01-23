@@ -30,7 +30,7 @@ public class AppointmentDesign extends JDialog {
         this.patientDAO = new PatientDAO();
         this.doctorDAO = new DoctorDAO();
         
-        setSize(650, 600);
+        setSize(750, 650);
         setLocationRelativeTo(parent);
         setLayout(new BorderLayout());
         
@@ -70,6 +70,7 @@ public class AppointmentDesign extends JDialog {
         
         statusCombo = new JComboBox<>(new String[]{"Scheduled", "Confirmed", "Completed", "Cancelled"});
         styleComboBox(statusCombo);
+        statusCombo.setAlignmentX(Component.LEFT_ALIGNMENT);
         formPanel.add(statusCombo);
         formPanel.add(Box.createRigidArea(new Dimension(0, 15)));
         

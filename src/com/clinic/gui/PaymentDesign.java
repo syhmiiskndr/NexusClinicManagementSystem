@@ -15,6 +15,7 @@ public class PaymentDesign extends JDialog {
     private JComboBox<String> methodCombo, statusCombo;
     private JTextArea detailsArea;
     private JLabel patientInfoLabel, doctorInfoLabel, loyaltyPointsLabel;
+    private JLabel consultationFeeLabel, pointsDiscountLabel, additionalDiscountLabel;
     private PaymentDAO paymentDAO;
     private AppointmentDAO appointmentDAO;
     private PatientDAO patientDAO;
@@ -159,6 +160,14 @@ public class PaymentDesign extends JDialog {
             }
         });
         
+        // Info label for points conversion
+        JLabel pointsInfoLabel = new JLabel("1 point = RM 0.10 discount");
+        pointsInfoLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        pointsInfoLabel.setForeground(new Color(107, 114, 128));
+        pointsInfoLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.add(pointsInfoLabel);
+        panel.add(Box.createRigidArea(new Dimension(0, 15)));
+        
         // Additional discount
         addFormField(panel, "Additional Discount (RM)", discountField = createStyledTextField());
         discountField.setText("0");
@@ -221,13 +230,26 @@ public class PaymentDesign extends JDialog {
         calcPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         calcPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        addSummaryRow(calcPanel, "Consultation Fee:", "RM 0.00", false);
-        addSummaryRow(calcPanel, "Points Discount:", "- RM 0.00", false);
-        addSummaryRow(calcPanel, "Additional Discount:", "- RM 0.00", false);
+        // Initialize calculation labels
+        consultationFeeLabel = new JLabel("RM 0.00");
+        consultationFeeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        
+        pointsDiscountLabel = new JLabel("- RM 0.00");
+        pointsDiscountLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        pointsDiscountLabel.setForeground(new Color(220, 38, 38));
+        
+        additionalDiscountLabel = new JLabel("- RM 0.00");
+        additionalDiscountLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        additionalDiscountLabel.setForeground(new Color(220, 38, 38));
+        
+        addCalculationRow(calcPanel, "Consultation Fee:", consultationFeeLabel);
+        addCalculationRow(calcPanel, "Points Discount:", pointsDiscountLabel);
+        addCalculationRow(calcPanel, "Additional Discount:", additionalDiscountLabel);
         
         calcPanel.add(Box.createRigidArea(new Dimension(0, 15)));
         JSeparator separator = new JSeparator();
         separator.setMaximumSize(new Dimension(Integer.MAX_VALUE, 2));
+        separator.setForeground(new Color(209, 213, 219));
         calcPanel.add(separator);
         calcPanel.add(Box.createRigidArea(new Dimension(0, 15)));
         
@@ -260,6 +282,30 @@ public class PaymentDesign extends JDialog {
         
         panel.add(finalPanel);
         panel.add(Box.createRigidArea(new Dimension(0, 25)));
+        
+        // Points earned info
+        JPanel earnedPanel = new JPanel();
+        earnedPanel.setLayout(new BoxLayout(earnedPanel, BoxLayout.Y_AXIS));
+        earnedPanel.setBackground(new Color(243, 232, 255));
+        earnedPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        earnedPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        
+        JLabel earnedLabel = new JLabel("💎 Points to be Earned:");
+        earnedLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 13));
+        earnedLabel.setForeground(new Color(107, 33, 168));
+        earnedLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        
+        JLabel earnedInfoLabel = new JLabel("Earn 1 point for every RM 10 spent");
+        earnedInfoLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        earnedInfoLabel.setForeground(new Color(107, 114, 128));
+        earnedInfoLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        
+        earnedPanel.add(earnedLabel);
+        earnedPanel.add(Box.createRigidArea(new Dimension(0, 5)));
+        earnedPanel.add(earnedInfoLabel);
+        
+        panel.add(earnedPanel);
+        panel.add(Box.createRigidArea(new Dimension(0, 20)));
         
         // Transaction ID
         JLabel txnLabel = new JLabel("Transaction ID");
@@ -310,19 +356,16 @@ public class PaymentDesign extends JDialog {
         panel.add(Box.createRigidArea(new Dimension(0, 15)));
     }
     
-    private void addSummaryRow(JPanel panel, String label, String value, boolean isBold) {
+    private void addCalculationRow(JPanel panel, String labelText, JLabel valueLabel) {
         JPanel row = new JPanel(new BorderLayout());
         row.setBackground(new Color(249, 250, 251));
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 25));
         
-        JLabel lblLabel = new JLabel(label);
-        lblLabel.setFont(new Font("Segoe UI", isBold ? Font.BOLD : Font.PLAIN, 14));
-        
-        JLabel valLabel = new JLabel(value);
-        valLabel.setFont(new Font("Segoe UI", isBold ? Font.BOLD : Font.PLAIN, 14));
+        JLabel lblLabel = new JLabel(labelText);
+        lblLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         
         row.add(lblLabel, BorderLayout.WEST);
-        row.add(valLabel, BorderLayout.EAST);
+        row.add(valueLabel, BorderLayout.EAST);
         panel.add(row);
         panel.add(Box.createRigidArea(new Dimension(0, 8)));
     }
@@ -400,6 +443,9 @@ public class PaymentDesign extends JDialog {
             if (selectedPatient != null && points > selectedPatient.getLoyaltyPoints()) {
                 points = selectedPatient.getLoyaltyPoints();
                 pointsField.setText(String.valueOf(points));
+                JOptionPane.showMessageDialog(this, 
+                    "Points adjusted to available balance: " + points + " points", 
+                    "Points Limit", JOptionPane.INFORMATION_MESSAGE);
             }
             
             // Calculate discount from points (1 point = RM 0.10)
@@ -407,9 +453,18 @@ public class PaymentDesign extends JDialog {
             double totalDiscount = pointsDiscount + discount;
             double finalAmount = Math.max(0, amount - totalDiscount);
             
+            // Update calculation labels
+            consultationFeeLabel.setText(String.format("RM %.2f", amount));
+            pointsDiscountLabel.setText(String.format("- RM %.2f (%d pts)", pointsDiscount, points));
+            additionalDiscountLabel.setText(String.format("- RM %.2f", discount));
+            
+            // Update final amount
             finalAmountField.setText(String.format("RM %.2f", finalAmount));
             
         } catch (NumberFormatException e) {
+            consultationFeeLabel.setText("RM 0.00");
+            pointsDiscountLabel.setText("- RM 0.00");
+            additionalDiscountLabel.setText("- RM 0.00");
             finalAmountField.setText("RM 0.00");
         }
     }
@@ -431,6 +486,9 @@ public class PaymentDesign extends JDialog {
             double totalDiscount = pointsDiscount + discount;
             double finalAmount = Math.max(0, amount - totalDiscount);
             
+            // Calculate points to be earned (1 point per RM 10)
+            int pointsEarned = (int)(finalAmount / 10);
+            
             Payment payment = new Payment();
             payment.setAppointmentId(selectedAppointment.getAppointmentId());
             payment.setTotalAmount(amount);
@@ -445,16 +503,35 @@ public class PaymentDesign extends JDialog {
             boolean result = paymentDAO.addPayment(payment);
             
             if (result) {
-                // Update patient loyalty points
-                int newPoints = selectedPatient.getLoyaltyPoints() - points + (int)(finalAmount / 10);
+                // Update patient loyalty points: subtract redeemed, add earned
+                int newPoints = selectedPatient.getLoyaltyPoints() - points + pointsEarned;
                 selectedPatient.setLoyaltyPoints(newPoints);
                 patientDAO.updatePatient(selectedPatient);
                 
-                JOptionPane.showMessageDialog(this, 
-                    "✅ Payment processed successfully!\n" +
-                    "Transaction ID: " + transactionField.getText() + "\n" +
-                    "New Loyalty Points: " + newPoints,
-                    "Success", JOptionPane.INFORMATION_MESSAGE);
+                // Show success message with detailed breakdown
+                String message = String.format(
+                    "✅ Payment processed successfully!\n\n" +
+                    "Transaction ID: %s\n\n" +
+                    "Payment Breakdown:\n" +
+                    "Consultation Fee: RM %.2f\n" +
+                    "Points Redeemed: %d points (- RM %.2f)\n" +
+                    "Additional Discount: - RM %.2f\n" +
+                    "Total Paid: RM %.2f\n\n" +
+                    "Loyalty Points:\n" +
+                    "Points Used: -%d\n" +
+                    "Points Earned: +%d\n" +
+                    "New Balance: %d points",
+                    transactionField.getText(),
+                    amount,
+                    points, pointsDiscount,
+                    discount,
+                    finalAmount,
+                    points,
+                    pointsEarned,
+                    newPoints
+                );
+                
+                JOptionPane.showMessageDialog(this, message, "Payment Success", JOptionPane.INFORMATION_MESSAGE);
                 dispose();
             } else {
                 JOptionPane.showMessageDialog(this, "❌ Error processing payment!", 
@@ -476,11 +553,38 @@ public class PaymentDesign extends JDialog {
             return false;
         }
         try {
-            Double.parseDouble(amountField.getText());
+            double amount = Double.parseDouble(amountField.getText());
+            if (amount <= 0) {
+                showError("Amount must be greater than 0!");
+                return false;
+            }
         } catch (NumberFormatException e) {
             showError("Invalid amount format!");
             return false;
         }
+        
+        try {
+            int points = Integer.parseInt(pointsField.getText());
+            if (points < 0) {
+                showError("Points cannot be negative!");
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            showError("Invalid points format!");
+            return false;
+        }
+        
+        try {
+            double discount = Double.parseDouble(discountField.getText());
+            if (discount < 0) {
+                showError("Discount cannot be negative!");
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            showError("Invalid discount format!");
+            return false;
+        }
+        
         return true;
     }
     

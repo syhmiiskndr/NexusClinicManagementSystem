@@ -342,11 +342,11 @@ public class DashboardDesign extends JFrame {
         buttonPanel.setBackground(backgroundColor);
         
         JButton addBtn = createModernButton("+ Add " + capitalize(type), primaryColor);
-        JButton editBtn = createModernButton("+ Edit " + capitalize(type), primaryColor);
+        JButton editBtn = createModernButton("✏️ Edit " + capitalize(type), new Color(249, 115, 22));
         JButton refreshBtn = createModernButton("🔄 Refresh", new Color(107, 114, 128));
         
         buttonPanel.add(addBtn);
-        buttonPanel.add(editBtn); // add edit function
+        buttonPanel.add(editBtn);
         buttonPanel.add(refreshBtn);
         
         headerPanel.add(titleLabel, BorderLayout.WEST);
@@ -366,6 +366,24 @@ public class DashboardDesign extends JFrame {
                 new PatientDesign(this, null);
                 loadPatientData(model);
             });
+            
+            editBtn.addActionListener(e -> {
+                int selectedRow = table.getSelectedRow();
+                if (selectedRow == -1) {
+                    JOptionPane.showMessageDialog(this, "Please select a patient to edit!", 
+                        "No Selection", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                
+                int patientId = (int) table.getValueAt(selectedRow, 0);
+                Patient patient = patientDAO.getPatientById(patientId);
+                
+                if (patient != null) {
+                    new PatientDesign(this, patient);
+                    loadPatientData(model);
+                }
+            });
+            
             refreshBtn.addActionListener(e -> loadPatientData(model));
             
         } else if (type.equals("doctor")) {
@@ -378,6 +396,24 @@ public class DashboardDesign extends JFrame {
                 new DoctorDesign(this, null);
                 loadDoctorData(model);
             });
+            
+            editBtn.addActionListener(e -> {
+                int selectedRow = table.getSelectedRow();
+                if (selectedRow == -1) {
+                    JOptionPane.showMessageDialog(this, "Please select a doctor to edit!", 
+                        "No Selection", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                
+                int doctorId = (int) table.getValueAt(selectedRow, 0);
+                Doctor doctor = doctorDAO.getDoctorById(doctorId);
+                
+                if (doctor != null) {
+                    new DoctorDesign(this, doctor);
+                    loadDoctorData(model);
+                }
+            });
+            
             refreshBtn.addActionListener(e -> loadDoctorData(model));
             
         } else if (type.equals("appointment")) {
@@ -390,6 +426,32 @@ public class DashboardDesign extends JFrame {
                 new AppointmentDesign(this, null);
                 loadAppointmentData(model);
             });
+            
+            editBtn.addActionListener(e -> {
+                int selectedRow = table.getSelectedRow();
+                if (selectedRow == -1) {
+                    JOptionPane.showMessageDialog(this, "Please select an appointment to edit!", 
+                        "No Selection", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                
+                int appointmentId = (int) table.getValueAt(selectedRow, 0);
+                List<Appointment> appointments = appointmentDAO.getAllAppointments();
+                Appointment appointment = null;
+                
+                for (Appointment a : appointments) {
+                    if (a.getAppointmentId() == appointmentId) {
+                        appointment = a;
+                        break;
+                    }
+                }
+                
+                if (appointment != null) {
+                    new AppointmentDesign(this, appointment);
+                    loadAppointmentData(model);
+                }
+            });
+            
             refreshBtn.addActionListener(e -> loadAppointmentData(model));
             
         } else { // payment
@@ -402,6 +464,9 @@ public class DashboardDesign extends JFrame {
                 new PaymentDesign(this);
                 loadPaymentData(model);
             });
+            
+            editBtn.setEnabled(false); // Payments typically shouldn't be edited
+            
             refreshBtn.addActionListener(e -> loadPaymentData(model));
         }
         
@@ -448,7 +513,7 @@ public class DashboardDesign extends JFrame {
         button.setFocusPainted(false);
         button.setBorderPainted(false);
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(140, 38));
+        button.setPreferredSize(new Dimension(160, 38));
         
         button.addMouseListener(new MouseAdapter() {
             @Override
