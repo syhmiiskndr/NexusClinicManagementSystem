@@ -23,16 +23,16 @@ public class DoctorDesign extends JDialog {
         
         JPanel mainPanel = new JPanel(new BorderLayout(0, 20));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
-        mainPanel.setBackground(Color.WHITE);
+        mainPanel.setBackground(new Color(30, 41, 59));
         
         JLabel headerLabel = new JLabel(doctor == null ? "New Doctor Registration" : "Edit Doctor Information");
         headerLabel.setIcon(Icons.of(doctor == null ? "doctor" : "edit", 22));
         headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 22));
-        headerLabel.setForeground(new Color(31, 41, 55));
+        headerLabel.setForeground(new Color(241, 245, 249));
         mainPanel.add(headerLabel, BorderLayout.NORTH);
         
         JPanel formPanel = new JPanel(new GridBagLayout());
-        formPanel.setBackground(Color.WHITE);
+        formPanel.setBackground(new Color(30, 41, 59));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(8, 5, 8, 5);
@@ -104,7 +104,7 @@ public class DoctorDesign extends JDialog {
         addFormLabel(formPanel, "Active Status", gbc, 0, row);
         activeCheck = new JCheckBox("Active");
         activeCheck.setSelected(true);
-        activeCheck.setBackground(Color.WHITE);
+        activeCheck.setBackground(new Color(30, 41, 59));
         activeCheck.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         gbc.gridx = 1;
         gbc.gridy = row++;
@@ -115,7 +115,7 @@ public class DoctorDesign extends JDialog {
         mainPanel.add(scrollPane, BorderLayout.CENTER);
         
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(new Color(30, 41, 59));
         
         JButton saveBtn = createStyledButton("Save Doctor", new Color(34, 197, 94));
         saveBtn.setIcon(Icons.of("save", 16));
@@ -141,7 +141,7 @@ public class DoctorDesign extends JDialog {
     private void addFormLabel(JPanel panel, String text, GridBagConstraints gbc, int x, int y) {
         JLabel label = new JLabel(text);
         label.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        label.setForeground(new Color(55, 65, 81));
+        label.setForeground(new Color(203, 213, 225));
         gbc.gridx = x;
         gbc.gridy = y;
         panel.add(label, gbc);
@@ -152,7 +152,7 @@ public class DoctorDesign extends JDialog {
         field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         field.setPreferredSize(new Dimension(200, 35));
         field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1),
             BorderFactory.createEmptyBorder(5, 10, 5, 10)));
         return field;
     }
@@ -160,7 +160,7 @@ public class DoctorDesign extends JDialog {
     private void styleComboBox(JComboBox<String> combo) {
         combo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         combo.setPreferredSize(new Dimension(200, 35));
-        combo.setBackground(Color.WHITE);
+        combo.setBackground(new Color(30, 41, 59));
     }
     
     private JButton createStyledButton(String text, Color color) {

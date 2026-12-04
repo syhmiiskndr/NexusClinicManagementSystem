@@ -26,18 +26,18 @@ public class PatientDesign extends JDialog {
         // Main panel with padding
         JPanel mainPanel = new JPanel(new BorderLayout(0, 20));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
-        mainPanel.setBackground(Color.WHITE);
+        mainPanel.setBackground(new Color(30, 41, 59));
         
         // Header
         JLabel headerLabel = new JLabel(patient == null ? "New Patient Registration" : "Edit Patient Information");
         headerLabel.setIcon(Icons.of(patient == null ? "clipboard" : "edit", 22));
         headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 22));
-        headerLabel.setForeground(new Color(31, 41, 55));
+        headerLabel.setForeground(new Color(241, 245, 249));
         mainPanel.add(headerLabel, BorderLayout.NORTH);
         
         // Form panel
         JPanel formPanel = new JPanel(new GridBagLayout());
-        formPanel.setBackground(Color.WHITE);
+        formPanel.setBackground(new Color(30, 41, 59));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(8, 5, 8, 5);
@@ -101,7 +101,7 @@ public class PatientDesign extends JDialog {
         addFormLabel(formPanel, "Active Status", gbc, 2, row);
         activeCheck = new JCheckBox("Active");
         activeCheck.setSelected(true);
-        activeCheck.setBackground(Color.WHITE);
+        activeCheck.setBackground(new Color(30, 41, 59));
         activeCheck.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         gbc.gridx = 3;
         gbc.gridy = row++;
@@ -121,12 +121,12 @@ public class PatientDesign extends JDialog {
         allergiesArea = new JTextArea(3, 20);
         allergiesArea.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         allergiesArea.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1),
             BorderFactory.createEmptyBorder(8, 10, 8, 10)));
         allergiesArea.setLineWrap(true);
         allergiesArea.setWrapStyleWord(true);
         JScrollPane allergiesScroll = new JScrollPane(allergiesArea);
-        allergiesScroll.setBorder(BorderFactory.createLineBorder(new Color(209, 213, 219), 1));
+        allergiesScroll.setBorder(BorderFactory.createLineBorder(new Color(71, 85, 105), 1));
         gbc.gridx = 1;
         gbc.gridy = row++;
         gbc.gridwidth = 3;
@@ -140,7 +140,7 @@ public class PatientDesign extends JDialog {
         
         // Button panel
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(new Color(30, 41, 59));
         
         JButton saveBtn = createStyledButton("Save Patient", new Color(34, 197, 94));
         saveBtn.setIcon(Icons.of("save", 16));
@@ -166,7 +166,7 @@ public class PatientDesign extends JDialog {
     private void addFormLabel(JPanel panel, String text, GridBagConstraints gbc, int x, int y) {
         JLabel label = new JLabel(text);
         label.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        label.setForeground(new Color(55, 65, 81));
+        label.setForeground(new Color(203, 213, 225));
         gbc.gridx = x;
         gbc.gridy = y;
         gbc.anchor = GridBagConstraints.WEST;
@@ -179,7 +179,7 @@ public class PatientDesign extends JDialog {
         field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         field.setPreferredSize(new Dimension(200, 35));
         field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1),
             BorderFactory.createEmptyBorder(5, 10, 5, 10)));
         return field;
     }
@@ -187,7 +187,7 @@ public class PatientDesign extends JDialog {
     private void styleComboBox(JComboBox<String> combo) {
         combo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         combo.setPreferredSize(new Dimension(200, 35));
-        combo.setBackground(Color.WHITE);
+        combo.setBackground(new Color(30, 41, 59));
     }
     
     private JButton createStyledButton(String text, Color color) {

@@ -36,23 +36,23 @@ public class PaymentDesign extends JDialog {
         
         JPanel mainPanel = new JPanel(new BorderLayout(0, 20));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
-        mainPanel.setBackground(new Color(249, 250, 251));
+        mainPanel.setBackground(new Color(15, 23, 42));
         
         // Header
         JPanel headerPanel = new JPanel(new BorderLayout());
-        headerPanel.setBackground(new Color(249, 250, 251));
+        headerPanel.setBackground(new Color(15, 23, 42));
         
         JLabel headerLabel = new JLabel("Process New Payment");
         headerLabel.setIcon(Icons.of("card", 22));
         headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 26));
-        headerLabel.setForeground(new Color(31, 41, 55));
+        headerLabel.setForeground(new Color(241, 245, 249));
         headerPanel.add(headerLabel, BorderLayout.WEST);
         
         mainPanel.add(headerPanel, BorderLayout.NORTH);
         
         // Content panel with two columns
         JPanel contentPanel = new JPanel(new GridLayout(1, 2, 20, 0));
-        contentPanel.setBackground(new Color(249, 250, 251));
+        contentPanel.setBackground(new Color(15, 23, 42));
         
         // Left panel - Payment details
         JPanel leftPanel = createLeftPanel();
@@ -67,7 +67,7 @@ public class PaymentDesign extends JDialog {
         
         // Button panel
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
-        buttonPanel.setBackground(new Color(249, 250, 251));
+        buttonPanel.setBackground(new Color(15, 23, 42));
         
         JButton processBtn = createStyledButton("Process Payment", new Color(34, 197, 94));
         processBtn.setIcon(Icons.of("check", 16));
@@ -88,15 +88,15 @@ public class PaymentDesign extends JDialog {
     private JPanel createLeftPanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(new Color(30, 41, 59));
         panel.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(229, 231, 235), 1, true),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1, true),
             BorderFactory.createEmptyBorder(20, 20, 20, 20)));
         
         // Title
         JLabel titleLabel = new JLabel("Payment Information");
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        titleLabel.setForeground(new Color(31, 41, 55));
+        titleLabel.setForeground(new Color(241, 245, 249));
         titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(titleLabel);
         panel.add(Box.createRigidArea(new Dimension(0, 20)));
@@ -104,7 +104,7 @@ public class PaymentDesign extends JDialog {
         // Appointment selection
         JLabel apptLabel = new JLabel("Select Appointment *");
         apptLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        apptLabel.setForeground(new Color(55, 65, 81));
+        apptLabel.setForeground(new Color(203, 213, 225));
         apptLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(apptLabel);
         panel.add(Box.createRigidArea(new Dimension(0, 8)));
@@ -113,7 +113,7 @@ public class PaymentDesign extends JDialog {
         loadUnpaidAppointments();
         appointmentCombo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         appointmentCombo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        appointmentCombo.setBackground(Color.WHITE);
+        appointmentCombo.setBackground(new Color(30, 41, 59));
         appointmentCombo.addActionListener(e -> updateAppointmentInfo());
         panel.add(appointmentCombo);
         panel.add(Box.createRigidArea(new Dimension(0, 20)));
@@ -121,7 +121,7 @@ public class PaymentDesign extends JDialog {
         // Patient & Doctor Info Panel
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
-        infoPanel.setBackground(new Color(243, 244, 246));
+        infoPanel.setBackground(new Color(51, 65, 85));
         infoPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
         infoPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
@@ -166,7 +166,7 @@ public class PaymentDesign extends JDialog {
         // Info label for points conversion
         JLabel pointsInfoLabel = new JLabel("1 point = RM 0.10 discount");
         pointsInfoLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
-        pointsInfoLabel.setForeground(new Color(107, 114, 128));
+        pointsInfoLabel.setForeground(new Color(148, 163, 184));
         pointsInfoLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(pointsInfoLabel);
         panel.add(Box.createRigidArea(new Dimension(0, 15)));
@@ -190,7 +190,7 @@ public class PaymentDesign extends JDialog {
         methodCombo = new JComboBox<>(new String[]{"Cash", "Credit Card", "Debit Card", "Online Banking", "E-Wallet"});
         methodCombo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         methodCombo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        methodCombo.setBackground(Color.WHITE);
+        methodCombo.setBackground(new Color(30, 41, 59));
         panel.add(methodCombo);
         panel.add(Box.createRigidArea(new Dimension(0, 15)));
         
@@ -204,7 +204,7 @@ public class PaymentDesign extends JDialog {
         statusCombo = new JComboBox<>(new String[]{"Completed", "Pending", "Failed"});
         statusCombo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         statusCombo.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        statusCombo.setBackground(Color.WHITE);
+        statusCombo.setBackground(new Color(30, 41, 59));
         panel.add(statusCombo);
         
         return panel;
@@ -213,15 +213,15 @@ public class PaymentDesign extends JDialog {
     private JPanel createRightPanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(new Color(30, 41, 59));
         panel.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(229, 231, 235), 1, true),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1, true),
             BorderFactory.createEmptyBorder(20, 20, 20, 20)));
         
         // Title
         JLabel titleLabel = new JLabel("Payment Summary");
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        titleLabel.setForeground(new Color(31, 41, 55));
+        titleLabel.setForeground(new Color(241, 245, 249));
         titleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(titleLabel);
         panel.add(Box.createRigidArea(new Dimension(0, 25)));
@@ -229,7 +229,7 @@ public class PaymentDesign extends JDialog {
         // Calculation breakdown panel
         JPanel calcPanel = new JPanel();
         calcPanel.setLayout(new BoxLayout(calcPanel, BoxLayout.Y_AXIS));
-        calcPanel.setBackground(new Color(249, 250, 251));
+        calcPanel.setBackground(new Color(15, 23, 42));
         calcPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         calcPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
@@ -261,22 +261,22 @@ public class PaymentDesign extends JDialog {
         // Final amount (large)
         JPanel finalPanel = new JPanel();
         finalPanel.setLayout(new BoxLayout(finalPanel, BoxLayout.Y_AXIS));
-        finalPanel.setBackground(new Color(239, 246, 255));
+        finalPanel.setBackground(new Color(23, 37, 84));
         finalPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         finalPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         JLabel finalLabel = new JLabel("Total Amount to Pay");
         finalLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        finalLabel.setForeground(new Color(55, 65, 81));
+        finalLabel.setForeground(new Color(203, 213, 225));
         finalLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         
         finalAmountField = new JTextField("RM 0.00");
         finalAmountField.setFont(new Font("Segoe UI", Font.BOLD, 36));
-        finalAmountField.setForeground(new Color(37, 99, 235));
+        finalAmountField.setForeground(new Color(96, 165, 250));
         finalAmountField.setHorizontalAlignment(JTextField.CENTER);
         finalAmountField.setEditable(false);
         finalAmountField.setBorder(null);
-        finalAmountField.setBackground(new Color(239, 246, 255));
+        finalAmountField.setBackground(new Color(23, 37, 84));
         finalAmountField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
         
         finalPanel.add(finalLabel);
@@ -289,19 +289,19 @@ public class PaymentDesign extends JDialog {
         // Points earned info
         JPanel earnedPanel = new JPanel();
         earnedPanel.setLayout(new BoxLayout(earnedPanel, BoxLayout.Y_AXIS));
-        earnedPanel.setBackground(new Color(243, 232, 255));
+        earnedPanel.setBackground(new Color(59, 36, 84));
         earnedPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
         earnedPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         JLabel earnedLabel = new JLabel("Points to be Earned:");
         earnedLabel.setIcon(Icons.of("points", 16));
         earnedLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 13));
-        earnedLabel.setForeground(new Color(107, 33, 168));
+        earnedLabel.setForeground(new Color(216, 180, 254));
         earnedLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         JLabel earnedInfoLabel = new JLabel("Earn 1 point for every RM 10 spent");
         earnedInfoLabel.setFont(new Font("Segoe UI", Font.ITALIC, 11));
-        earnedInfoLabel.setForeground(new Color(107, 114, 128));
+        earnedInfoLabel.setForeground(new Color(148, 163, 184));
         earnedInfoLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         earnedPanel.add(earnedLabel);
@@ -336,11 +336,11 @@ public class PaymentDesign extends JDialog {
         detailsArea.setLineWrap(true);
         detailsArea.setWrapStyleWord(true);
         detailsArea.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1),
             BorderFactory.createEmptyBorder(10, 10, 10, 10)));
         
         JScrollPane scrollPane = new JScrollPane(detailsArea);
-        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(209, 213, 219), 1));
+        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(71, 85, 105), 1));
         scrollPane.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(scrollPane);
         
@@ -352,7 +352,7 @@ public class PaymentDesign extends JDialog {
     private void addFormField(JPanel panel, String labelText, JTextField field) {
         JLabel label = new JLabel(labelText);
         label.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        label.setForeground(new Color(55, 65, 81));
+        label.setForeground(new Color(203, 213, 225));
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(label);
         panel.add(Box.createRigidArea(new Dimension(0, 8)));
@@ -362,7 +362,7 @@ public class PaymentDesign extends JDialog {
     
     private void addCalculationRow(JPanel panel, String labelText, JLabel valueLabel) {
         JPanel row = new JPanel(new BorderLayout());
-        row.setBackground(new Color(249, 250, 251));
+        row.setBackground(new Color(15, 23, 42));
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 25));
         
         JLabel lblLabel = new JLabel(labelText);
@@ -379,7 +379,7 @@ public class PaymentDesign extends JDialog {
         field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         field.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1),
             BorderFactory.createEmptyBorder(8, 12, 8, 12)));
         return field;
     }

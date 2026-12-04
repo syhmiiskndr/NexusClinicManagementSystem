@@ -36,17 +36,17 @@ public class AppointmentDesign extends JDialog {
         
         JPanel mainPanel = new JPanel(new BorderLayout(0, 20));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
-        mainPanel.setBackground(Color.WHITE);
+        mainPanel.setBackground(new Color(30, 41, 59));
         
         JLabel headerLabel = new JLabel(appointment == null ? "Schedule New Appointment" : "Edit Appointment");
         headerLabel.setIcon(Icons.of(appointment == null ? "calendar" : "edit", 22));
         headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 22));
-        headerLabel.setForeground(new Color(31, 41, 55));
+        headerLabel.setForeground(new Color(241, 245, 249));
         mainPanel.add(headerLabel, BorderLayout.NORTH);
         
         JPanel formPanel = new JPanel();
         formPanel.setLayout(new BoxLayout(formPanel, BoxLayout.Y_AXIS));
-        formPanel.setBackground(Color.WHITE);
+        formPanel.setBackground(new Color(30, 41, 59));
         
         addFormField(formPanel, "Select Patient *", patientCombo = new JComboBox<>());
         loadPatients();
@@ -86,11 +86,11 @@ public class AppointmentDesign extends JDialog {
         reasonArea.setLineWrap(true);
         reasonArea.setWrapStyleWord(true);
         reasonArea.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1),
             BorderFactory.createEmptyBorder(10, 10, 10, 10)));
         
         JScrollPane reasonScroll = new JScrollPane(reasonArea);
-        reasonScroll.setBorder(BorderFactory.createLineBorder(new Color(209, 213, 219), 1));
+        reasonScroll.setBorder(BorderFactory.createLineBorder(new Color(71, 85, 105), 1));
         reasonScroll.setAlignmentX(Component.LEFT_ALIGNMENT);
         formPanel.add(reasonScroll);
         
@@ -99,7 +99,7 @@ public class AppointmentDesign extends JDialog {
         mainPanel.add(scrollPane, BorderLayout.CENTER);
         
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(new Color(30, 41, 59));
         
         JButton saveBtn = createStyledButton("Book Appointment", new Color(59, 130, 246));
         saveBtn.setIcon(Icons.of("calendar", 16));
@@ -126,7 +126,7 @@ public class AppointmentDesign extends JDialog {
     private void addFormField(JPanel panel, String labelText, JComponent field) {
         JLabel label = new JLabel(labelText);
         label.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        label.setForeground(new Color(55, 65, 81));
+        label.setForeground(new Color(203, 213, 225));
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(label);
         panel.add(Box.createRigidArea(new Dimension(0, 8)));
@@ -140,14 +140,14 @@ public class AppointmentDesign extends JDialog {
         JTextField field = new JTextField();
         field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1),
             BorderFactory.createEmptyBorder(8, 12, 8, 12)));
         return field;
     }
     
     private void styleComboBox(JComboBox<?> combo) {
         combo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        combo.setBackground(Color.WHITE);
+        combo.setBackground(new Color(30, 41, 59));
     }
     
     private JButton createStyledButton(String text, Color color) {

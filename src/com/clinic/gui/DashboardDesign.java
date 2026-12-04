@@ -16,7 +16,7 @@ public class DashboardDesign extends JFrame {
     private AppointmentDAO appointmentDAO;
     private PaymentDAO paymentDAO;
     private Color primaryColor = new Color(99, 102, 241);
-    private Color backgroundColor = new Color(249, 250, 251);
+    private Color backgroundColor = new Color(15, 23, 42);
     
     public DashboardDesign() {
         patientDAO = new PatientDAO();
@@ -62,13 +62,13 @@ public class DashboardDesign extends JFrame {
     private JPanel createSidebar() {
         JPanel sidebar = new JPanel();
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
-        sidebar.setBackground(new Color(31, 41, 55));
+        sidebar.setBackground(new Color(17, 24, 39));
         sidebar.setPreferredSize(new Dimension(250, 0));
         sidebar.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
         
         // Logo/Title
         JPanel logoPanel = new JPanel();
-        logoPanel.setBackground(new Color(31, 41, 55));
+        logoPanel.setBackground(new Color(17, 24, 39));
         logoPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
         logoPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 30, 10));
         
@@ -121,7 +121,7 @@ public class DashboardDesign extends JFrame {
         JButton btn = new JButton(text);
         btn.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 14));
         btn.setForeground(Color.WHITE);
-        btn.setBackground(new Color(31, 41, 55));
+        btn.setBackground(new Color(17, 24, 39));
         btn.setBorderPainted(false);
         btn.setFocusPainted(false);
         btn.setHorizontalAlignment(SwingConstants.LEFT);
@@ -143,7 +143,7 @@ public class DashboardDesign extends JFrame {
             @Override
             public void mouseExited(MouseEvent e) {
                 if (!text.contains("Logout")) {
-                    btn.setBackground(new Color(31, 41, 55));
+                    btn.setBackground(new Color(17, 24, 39));
                 } else {
                     btn.setBackground(new Color(220, 38, 38));
                 }
@@ -155,26 +155,26 @@ public class DashboardDesign extends JFrame {
     
     private JPanel createTopBar() {
         JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setBackground(Color.WHITE);
+        topBar.setBackground(new Color(30, 41, 59));
         topBar.setPreferredSize(new Dimension(0, 70));
         topBar.setBorder(BorderFactory.createEmptyBorder(15, 25, 15, 25));
         
         JLabel titleLabel = new JLabel("Welcome, " + Session.getCurrentUser().getFullName());
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
-        titleLabel.setForeground(new Color(31, 41, 55));
+        titleLabel.setForeground(new Color(241, 245, 249));
         
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        rightPanel.setBackground(Color.WHITE);
+        rightPanel.setBackground(new Color(30, 41, 59));
         
         JLabel roleLabel = new JLabel("Role: " + Session.getCurrentUserRole());
         roleLabel.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        roleLabel.setForeground(new Color(107, 114, 128));
+        roleLabel.setForeground(new Color(148, 163, 184));
         roleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 20));
         
         JLabel timeLabel = new JLabel(java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("MMM dd, yyyy HH:mm")));
         timeLabel.setIcon(Icons.of("clock", 15));
         timeLabel.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 13));
-        timeLabel.setForeground(new Color(107, 114, 128));
+        timeLabel.setForeground(new Color(148, 163, 184));
         
         
         rightPanel.add(roleLabel);
@@ -219,7 +219,7 @@ public class DashboardDesign extends JFrame {
         // Title
         JLabel titleLabel = new JLabel("Dashboard Overview");
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 28));
-        titleLabel.setForeground(new Color(31, 41, 55));
+        titleLabel.setForeground(new Color(241, 245, 249));
         titleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(titleLabel);
         panel.add(Box.createRigidArea(new Dimension(0, 30)));
@@ -245,7 +245,7 @@ public class DashboardDesign extends JFrame {
         // Recent section
         JLabel recentLabel = new JLabel("Recent Appointments");
         recentLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
-        recentLabel.setForeground(new Color(31, 41, 55));
+        recentLabel.setForeground(new Color(241, 245, 249));
         recentLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(recentLabel);
         panel.add(Box.createRigidArea(new Dimension(0, 15)));
@@ -264,7 +264,7 @@ public class DashboardDesign extends JFrame {
         }
         
         JScrollPane scrollPane = new JScrollPane(table);
-        scrollPane.setBackground(Color.WHITE);
+        scrollPane.setBackground(new Color(30, 41, 59));
         scrollPane.setBorder(BorderFactory.createEmptyBorder());
         scrollPane.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(scrollPane);
@@ -275,9 +275,9 @@ public class DashboardDesign extends JFrame {
     private JPanel createStatCard(String title, String value, String icon, Color color) {
         JPanel card = new JPanel();
         card.setLayout(new BorderLayout(15, 15));
-        card.setBackground(Color.WHITE);
+        card.setBackground(new Color(30, 41, 59));
         card.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(229, 231, 235), 1, true),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1, true),
             BorderFactory.createEmptyBorder(20, 20, 20, 20)
         ));
         
@@ -291,16 +291,16 @@ public class DashboardDesign extends JFrame {
         
         JPanel rightPanel = new JPanel();
         rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS));
-        rightPanel.setBackground(Color.WHITE);
+        rightPanel.setBackground(new Color(30, 41, 59));
         
         JLabel valueLabel = new JLabel(value);
         valueLabel.setFont(new Font("Segoe UI", Font.BOLD, 28));
-        valueLabel.setForeground(new Color(31, 41, 55));
+        valueLabel.setForeground(new Color(241, 245, 249));
         valueLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         JLabel titleLabel = new JLabel(title);
         titleLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        titleLabel.setForeground(new Color(107, 114, 128));
+        titleLabel.setForeground(new Color(148, 163, 184));
         titleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         rightPanel.add(valueLabel);
@@ -343,7 +343,7 @@ public class DashboardDesign extends JFrame {
         
         JLabel titleLabel = new JLabel(title);
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 28));
-        titleLabel.setForeground(new Color(31, 41, 55));
+        titleLabel.setForeground(new Color(241, 245, 249));
         
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         buttonPanel.setBackground(backgroundColor);
@@ -481,8 +481,8 @@ public class DashboardDesign extends JFrame {
         }
         
         JScrollPane scrollPane = new JScrollPane(table);
-        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(229, 231, 235), 1));
-        scrollPane.getViewport().setBackground(Color.WHITE);
+        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(71, 85, 105), 1));
+        scrollPane.getViewport().setBackground(new Color(30, 41, 59));
         
         panel.add(headerPanel, BorderLayout.NORTH);
         panel.add(scrollPane, BorderLayout.CENTER);
@@ -501,16 +501,16 @@ public class DashboardDesign extends JFrame {
         table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         table.setRowHeight(40);
         table.setShowVerticalLines(false);
-        table.setGridColor(new Color(243, 244, 246));
-        table.setSelectionBackground(new Color(224, 231, 255));
-        table.setSelectionForeground(new Color(31, 41, 55));
+        table.setGridColor(new Color(51, 65, 85));
+        table.setSelectionBackground(new Color(67, 56, 202));
+        table.setSelectionForeground(new Color(241, 245, 249));
         
         JTableHeader header = table.getTableHeader();
         header.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        header.setBackground(new Color(249, 250, 251));
-        header.setForeground(new Color(75, 85, 99));
+        header.setBackground(new Color(15, 23, 42));
+        header.setForeground(new Color(203, 213, 225));
         header.setPreferredSize(new Dimension(0, 45));
-        header.setBorder(BorderFactory.createMatteBorder(0, 0, 2, 0, new Color(229, 231, 235)));
+        header.setBorder(BorderFactory.createMatteBorder(0, 0, 2, 0, new Color(71, 85, 105)));
         
         return table;
     }

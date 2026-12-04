@@ -29,7 +29,7 @@ public class LoginPageDesign extends JFrame {
         setShape(new RoundRectangle2D.Double(0, 0, 1000, 600, 30, 30));
         
         JPanel mainPanel = new JPanel(new GridLayout(1, 2));
-        mainPanel.setBackground(Color.WHITE);
+        mainPanel.setBackground(new Color(30, 41, 59));
         
         // Left Panel - Image/Branding
         JPanel leftPanel = createLeftPanel();
@@ -99,7 +99,7 @@ public class LoginPageDesign extends JFrame {
     private JPanel createRightPanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new GridBagLayout());
-        panel.setBackground(Color.WHITE);
+        panel.setBackground(new Color(30, 41, 59));
         
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridwidth = GridBagConstraints.REMAINDER;
@@ -109,7 +109,7 @@ public class LoginPageDesign extends JFrame {
         // Close button
         JButton closeBtn = new JButton(Icons.of("close", 18));
         closeBtn.setFont(new Font("Arial Emoji", Font.BOLD, 20));
-        closeBtn.setForeground(new Color(107, 114, 128));
+        closeBtn.setForeground(new Color(148, 163, 184));
         closeBtn.setBorderPainted(false);
         closeBtn.setContentAreaFilled(false);
         closeBtn.setFocusPainted(false);
@@ -117,7 +117,7 @@ public class LoginPageDesign extends JFrame {
         closeBtn.addActionListener(e -> System.exit(0));
         
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        topPanel.setBackground(Color.WHITE);
+        topPanel.setBackground(new Color(30, 41, 59));
         topPanel.add(closeBtn);
         gbc.insets = new Insets(10, 40, 30, 40);
         panel.add(topPanel, gbc);
@@ -125,20 +125,20 @@ public class LoginPageDesign extends JFrame {
         // Welcome Text
         JLabel welcomeLabel = new JLabel("Welcome Back!");
         welcomeLabel.setFont(new Font("Segoe UI", Font.BOLD, 32));
-        welcomeLabel.setForeground(new Color(31, 41, 55));
+        welcomeLabel.setForeground(new Color(241, 245, 249));
         gbc.insets = new Insets(20, 40, 5, 40);
         panel.add(welcomeLabel, gbc);
         
         JLabel subtitleLabel = new JLabel("Please login to your account");
         subtitleLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        subtitleLabel.setForeground(new Color(107, 114, 128));
+        subtitleLabel.setForeground(new Color(148, 163, 184));
         gbc.insets = new Insets(0, 40, 30, 40);
         panel.add(subtitleLabel, gbc);
         
         // Username Field
         JLabel userLabel = new JLabel("Username");
         userLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        userLabel.setForeground(new Color(55, 65, 81));
+        userLabel.setForeground(new Color(203, 213, 225));
         gbc.insets = new Insets(10, 40, 5, 40);
         panel.add(userLabel, gbc);
         
@@ -149,7 +149,7 @@ public class LoginPageDesign extends JFrame {
         // Password Field
         JLabel passLabel = new JLabel("Password");
         passLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        passLabel.setForeground(new Color(55, 65, 81));
+        passLabel.setForeground(new Color(203, 213, 225));
         gbc.insets = new Insets(10, 40, 5, 40);
         panel.add(passLabel, gbc);
         
@@ -173,7 +173,7 @@ public class LoginPageDesign extends JFrame {
         // Info text
         //JLabel infoLabel = new JLabel("<html><center>Default credentials:<br/>Username: <b>admin</b> / Password: <b>admin123</b><br/>Username: <b>staff</b> / Password: <b>staff123</b></center></html>");
         //infoLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        //infoLabel.setForeground(new Color(107, 114, 128));
+        //infoLabel.setForeground(new Color(148, 163, 184));
         //infoLabel.setHorizontalAlignment(SwingConstants.CENTER);
        // gbc.insets = new Insets(20, 40, 20, 40);
        // panel.add(infoLabel, gbc);
@@ -202,7 +202,7 @@ public class LoginPageDesign extends JFrame {
         field.setPreferredSize(new Dimension(300, 45));
         field.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1, true),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1, true),
             BorderFactory.createEmptyBorder(10, 15, 10, 15)
         ));
         return field;
@@ -225,7 +225,7 @@ public class LoginPageDesign extends JFrame {
         field.setPreferredSize(new Dimension(300, 45));
         field.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(209, 213, 219), 1, true),
+            BorderFactory.createLineBorder(new Color(71, 85, 105), 1, true),
             BorderFactory.createEmptyBorder(10, 15, 10, 15)
         ));
         return field;
@@ -315,11 +315,7 @@ public class LoginPageDesign extends JFrame {
     }
     
     public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        Theme.install();
         
         SwingUtilities.invokeLater(() -> new LoginPageDesign());
     }
