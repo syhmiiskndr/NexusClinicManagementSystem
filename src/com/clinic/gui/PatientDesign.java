@@ -29,7 +29,8 @@ public class PatientDesign extends JDialog {
         mainPanel.setBackground(Color.WHITE);
         
         // Header
-        JLabel headerLabel = new JLabel(patient == null ? "📋 New Patient Registration" : "✏️ Edit Patient Information");
+        JLabel headerLabel = new JLabel(patient == null ? "New Patient Registration" : "Edit Patient Information");
+        headerLabel.setIcon(Icons.of(patient == null ? "clipboard" : "edit", 22));
         headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 22));
         headerLabel.setForeground(new Color(31, 41, 55));
         mainPanel.add(headerLabel, BorderLayout.NORTH);
@@ -141,8 +142,10 @@ public class PatientDesign extends JDialog {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         buttonPanel.setBackground(Color.WHITE);
         
-        JButton saveBtn = createStyledButton("💾 Save Patient", new Color(34, 197, 94));
-        JButton cancelBtn = createStyledButton("✕ Cancel", new Color(156, 163, 175));
+        JButton saveBtn = createStyledButton("Save Patient", new Color(34, 197, 94));
+        saveBtn.setIcon(Icons.of("save", 16));
+        JButton cancelBtn = createStyledButton("Cancel", new Color(156, 163, 175));
+        cancelBtn.setIcon(Icons.of("close", 16));
         
         saveBtn.addActionListener(e -> savePatient());
         cancelBtn.addActionListener(e -> dispose());
@@ -259,11 +262,11 @@ public class PatientDesign extends JDialog {
         }
         
         if (result) {
-            JOptionPane.showMessageDialog(this, "✅ Patient saved successfully!", 
+            JOptionPane.showMessageDialog(this, "Patient saved successfully!", 
                 "Success", JOptionPane.INFORMATION_MESSAGE);
             dispose();
         } else {
-            JOptionPane.showMessageDialog(this, "❌ Error saving patient!", 
+            JOptionPane.showMessageDialog(this, "Error saving patient!", 
                 "Error", JOptionPane.ERROR_MESSAGE);
         }
     }

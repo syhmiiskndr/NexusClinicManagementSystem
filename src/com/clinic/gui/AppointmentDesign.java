@@ -38,7 +38,8 @@ public class AppointmentDesign extends JDialog {
         mainPanel.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
         mainPanel.setBackground(Color.WHITE);
         
-        JLabel headerLabel = new JLabel(appointment == null ? "📅 Schedule New Appointment" : "✏️ Edit Appointment");
+        JLabel headerLabel = new JLabel(appointment == null ? "Schedule New Appointment" : "Edit Appointment");
+        headerLabel.setIcon(Icons.of(appointment == null ? "calendar" : "edit", 22));
         headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 22));
         headerLabel.setForeground(new Color(31, 41, 55));
         mainPanel.add(headerLabel, BorderLayout.NORTH);
@@ -100,8 +101,11 @@ public class AppointmentDesign extends JDialog {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         buttonPanel.setBackground(Color.WHITE);
         
-        JButton saveBtn = createStyledButton("📅 Book Appointment", new Color(59, 130, 246));
-        JButton cancelBtn = createStyledButton("✕ Cancel", new Color(156, 163, 175));
+        JButton saveBtn = createStyledButton("Book Appointment", new Color(59, 130, 246));
+        saveBtn.setIcon(Icons.of("calendar", 16));
+        saveBtn.setPreferredSize(new Dimension(185, 38));
+        JButton cancelBtn = createStyledButton("Cancel", new Color(156, 163, 175));
+        cancelBtn.setIcon(Icons.of("close", 16));
         
         saveBtn.addActionListener(e -> saveAppointment());
         cancelBtn.addActionListener(e -> dispose());
@@ -234,10 +238,10 @@ public class AppointmentDesign extends JDialog {
             }
             
             if (result) {
-                JOptionPane.showMessageDialog(this, "✅ Appointment saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Appointment saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                 dispose();
             } else {
-                JOptionPane.showMessageDialog(this, "❌ Error saving appointment!", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Error saving appointment!", "Error", JOptionPane.ERROR_MESSAGE);
             }
         } catch (Exception e) {
             e.printStackTrace();

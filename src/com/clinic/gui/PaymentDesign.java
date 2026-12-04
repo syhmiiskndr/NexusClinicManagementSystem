@@ -24,7 +24,7 @@ public class PaymentDesign extends JDialog {
     private Doctor selectedDoctor;
     
     public PaymentDesign(Frame parent) {
-        super(parent, "💳 Process Payment", true);
+        super(parent, "Process Payment", true);
         paymentDAO = new PaymentDAO();
         appointmentDAO = new AppointmentDAO();
         patientDAO = new PatientDAO();
@@ -42,7 +42,8 @@ public class PaymentDesign extends JDialog {
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(new Color(249, 250, 251));
         
-        JLabel headerLabel = new JLabel("💳 Process New Payment");
+        JLabel headerLabel = new JLabel("Process New Payment");
+        headerLabel.setIcon(Icons.of("card", 22));
         headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 26));
         headerLabel.setForeground(new Color(31, 41, 55));
         headerPanel.add(headerLabel, BorderLayout.WEST);
@@ -68,8 +69,10 @@ public class PaymentDesign extends JDialog {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         buttonPanel.setBackground(new Color(249, 250, 251));
         
-        JButton processBtn = createStyledButton("✓ Process Payment", new Color(34, 197, 94));
-        JButton cancelBtn = createStyledButton("✕ Cancel", new Color(156, 163, 175));
+        JButton processBtn = createStyledButton("Process Payment", new Color(34, 197, 94));
+        processBtn.setIcon(Icons.of("check", 16));
+        JButton cancelBtn = createStyledButton("Cancel", new Color(156, 163, 175));
+        cancelBtn.setIcon(Icons.of("close", 16));
         
         processBtn.addActionListener(e -> processPayment());
         cancelBtn.addActionListener(e -> dispose());
@@ -290,7 +293,8 @@ public class PaymentDesign extends JDialog {
         earnedPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
         earnedPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        JLabel earnedLabel = new JLabel("💎 Points to be Earned:");
+        JLabel earnedLabel = new JLabel("Points to be Earned:");
+        earnedLabel.setIcon(Icons.of("points", 16));
         earnedLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 13));
         earnedLabel.setForeground(new Color(107, 33, 168));
         earnedLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -510,7 +514,7 @@ public class PaymentDesign extends JDialog {
                 
                 // Show success message with detailed breakdown
                 String message = String.format(
-                    "✅ Payment processed successfully!\n\n" +
+                    "Payment processed successfully!\n\n" +
                     "Transaction ID: %s\n\n" +
                     "Payment Breakdown:\n" +
                     "Consultation Fee: RM %.2f\n" +
@@ -534,7 +538,7 @@ public class PaymentDesign extends JDialog {
                 JOptionPane.showMessageDialog(this, message, "Payment Success", JOptionPane.INFORMATION_MESSAGE);
                 dispose();
             } else {
-                JOptionPane.showMessageDialog(this, "❌ Error processing payment!", 
+                JOptionPane.showMessageDialog(this, "Error processing payment!", 
                     "Error", JOptionPane.ERROR_MESSAGE);
             }
         } catch (NumberFormatException e) {

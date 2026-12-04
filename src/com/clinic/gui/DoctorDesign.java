@@ -25,7 +25,8 @@ public class DoctorDesign extends JDialog {
         mainPanel.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
         mainPanel.setBackground(Color.WHITE);
         
-        JLabel headerLabel = new JLabel(doctor == null ? "👨‍⚕️ New Doctor Registration" : "✏️ Edit Doctor Information");
+        JLabel headerLabel = new JLabel(doctor == null ? "New Doctor Registration" : "Edit Doctor Information");
+        headerLabel.setIcon(Icons.of(doctor == null ? "doctor" : "edit", 22));
         headerLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 22));
         headerLabel.setForeground(new Color(31, 41, 55));
         mainPanel.add(headerLabel, BorderLayout.NORTH);
@@ -116,8 +117,10 @@ public class DoctorDesign extends JDialog {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         buttonPanel.setBackground(Color.WHITE);
         
-        JButton saveBtn = createStyledButton("💾 Save Doctor", new Color(34, 197, 94));
-        JButton cancelBtn = createStyledButton("✕ Cancel", new Color(156, 163, 175));
+        JButton saveBtn = createStyledButton("Save Doctor", new Color(34, 197, 94));
+        saveBtn.setIcon(Icons.of("save", 16));
+        JButton cancelBtn = createStyledButton("Cancel", new Color(156, 163, 175));
+        cancelBtn.setIcon(Icons.of("close", 16));
         
         saveBtn.addActionListener(e -> saveDoctor());
         cancelBtn.addActionListener(e -> dispose());
@@ -226,10 +229,10 @@ public class DoctorDesign extends JDialog {
         }
         
         if (result) {
-            JOptionPane.showMessageDialog(this, "✅ Doctor saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Doctor saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
             dispose();
         } else {
-            JOptionPane.showMessageDialog(this, "❌ Error saving doctor!", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Error saving doctor!", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
     

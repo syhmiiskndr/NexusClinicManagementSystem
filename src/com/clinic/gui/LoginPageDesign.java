@@ -68,7 +68,7 @@ public class LoginPageDesign extends JFrame {
         gbc.insets = new Insets(10, 0, 10, 0);
         
         // Icon
-        JLabel iconLabel = new JLabel("🏥");
+        JLabel iconLabel = new JLabel(Icons.of("hospital", 100));
         iconLabel.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 100));
         iconLabel.setForeground(Color.WHITE);
         panel.add(iconLabel, gbc);
@@ -107,7 +107,7 @@ public class LoginPageDesign extends JFrame {
         gbc.insets = new Insets(5, 40, 5, 40);
         
         // Close button
-        JButton closeBtn = new JButton("✕");
+        JButton closeBtn = new JButton(Icons.of("close", 18));
         closeBtn.setFont(new Font("Arial Emoji", Font.BOLD, 20));
         closeBtn.setForeground(new Color(107, 114, 128));
         closeBtn.setBorderPainted(false);

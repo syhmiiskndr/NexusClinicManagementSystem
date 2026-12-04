@@ -72,20 +72,24 @@ public class DashboardDesign extends JFrame {
         logoPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
         logoPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 30, 10));
         
-        JLabel logoLabel = new JLabel("🏥 NEXUS CLINIC");
+        JLabel logoLabel = new JLabel("NEXUS CLINIC");
+        logoLabel.setIcon(Icons.of("hospital", 26));
         logoLabel.setFont(new Font("Segoe UI Emoji", Font.BOLD, 24));
         logoLabel.setForeground(Color.WHITE);
         logoPanel.add(logoLabel);
         sidebar.add(logoPanel);
         
         // Menu items
-        String[] menuItems = {"📊 Dashboard", "👥 Patients", "👨‍⚕️ Doctors", "📅 Appointments", "💳 Payments"};
+        String[] menuItems = {"Dashboard", "Patients", "Doctors", "Appointments", "Payments"};
         String[] menuKeys = {"dashboard", "patients", "doctors", "appointments", "payments"};
+        String[] menuIcons = {"dashboard", "patients", "doctor", "calendar", "card"};
 
         
         for (int i = 0; i < menuItems.length; i++) {
             final String key = menuKeys[i];
             JButton btn = createSidebarButton(menuItems[i]);
+            btn.setIcon(Icons.of(menuIcons[i], 18));
+            btn.setIconTextGap(10);
             btn.setFont(new Font("Segoe UI Emoji", Font.BOLD, 14));
             btn.setHorizontalAlignment(SwingConstants.CENTER);
             btn.setMargin(new Insets(10, 10, 10, 10));
@@ -99,7 +103,8 @@ public class DashboardDesign extends JFrame {
         sidebar.add(Box.createVerticalGlue());
         
         // Logout button
-        JButton logoutBtn = createSidebarButton("🚪 Logout");
+        JButton logoutBtn = createSidebarButton("Logout");
+        logoutBtn.setIcon(Icons.of("logout", 18));
         logoutBtn.setFont(new Font("Segoe UI Emoji", Font.BOLD, 14));
         logoutBtn.setHorizontalAlignment(SwingConstants.CENTER);
         logoutBtn.setMargin(new Insets(10, 10, 10, 10));
@@ -166,7 +171,8 @@ public class DashboardDesign extends JFrame {
         roleLabel.setForeground(new Color(107, 114, 128));
         roleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 20));
         
-        JLabel timeLabel = new JLabel("🕐 " + java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("MMM dd, yyyy HH:mm")));
+        JLabel timeLabel = new JLabel(java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("MMM dd, yyyy HH:mm")));
+        timeLabel.setIcon(Icons.of("clock", 15));
         timeLabel.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 13));
         timeLabel.setForeground(new Color(107, 114, 128));
         
@@ -225,13 +231,13 @@ public class DashboardDesign extends JFrame {
         statsPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         statsPanel.add(createStatCard("Total Patients", String.valueOf(patientDAO.getAllPatients().size()), 
-            "👥", new Color(59, 130, 246)));
+            "patients", new Color(59, 130, 246)));
         statsPanel.add(createStatCard("Total Doctors", String.valueOf(doctorDAO.getAllDoctors().size()), 
-            "👨‍⚕️", new Color(16, 185, 129)));
+            "doctor", new Color(16, 185, 129)));
         statsPanel.add(createStatCard("Appointments", String.valueOf(appointmentDAO.getAllAppointments().size()), 
-            "📅", new Color(249, 115, 22)));
+            "calendar", new Color(249, 115, 22)));
         statsPanel.add(createStatCard("Total Payments", "RM " + String.format("%.2f", calculateTotalRevenue()), 
-            "💰", new Color(168, 85, 247)));
+            "money", new Color(168, 85, 247)));
         
         panel.add(statsPanel);
         panel.add(Box.createRigidArea(new Dimension(0, 30)));
@@ -275,7 +281,8 @@ public class DashboardDesign extends JFrame {
             BorderFactory.createEmptyBorder(20, 20, 20, 20)
         ));
         
-        JLabel iconLabel = new JLabel(icon);
+        JLabel iconLabel = new JLabel(Icons.of(icon, 36));
+        iconLabel.setForeground(color);
         iconLabel.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 40));
         iconLabel.setOpaque(true);
         iconLabel.setBackground(new Color(color.getRed(), color.getGreen(), color.getBlue(), 30));
@@ -341,9 +348,12 @@ public class DashboardDesign extends JFrame {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         buttonPanel.setBackground(backgroundColor);
         
-        JButton addBtn = createModernButton("+ Add " + capitalize(type), primaryColor);
-        JButton editBtn = createModernButton("✏️ Edit " + capitalize(type), new Color(249, 115, 22));
-        JButton refreshBtn = createModernButton("🔄 Refresh", new Color(107, 114, 128));
+        JButton addBtn = createModernButton("Add " + capitalize(type), primaryColor);
+        addBtn.setIcon(Icons.of("add", 16));
+        JButton editBtn = createModernButton("Edit " + capitalize(type), new Color(249, 115, 22));
+        editBtn.setIcon(Icons.of("edit", 16));
+        JButton refreshBtn = createModernButton("Refresh", new Color(107, 114, 128));
+        refreshBtn.setIcon(Icons.of("refresh", 16));
         
         buttonPanel.add(addBtn);
         buttonPanel.add(editBtn);
